@@ -2,7 +2,7 @@
 <html lang="ru" data-title-ru="Алексей — веб-дизайнер" data-title-en="Aleksey — Web designer" data-description-ru="Алексей — веб-дизайнер и фронтенд-разработчик. Избранные проекты и кейсы." data-description-en="Aleksey — web designer and front-end developer. Selected projects and case studies.">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Алексей — веб-дизайнер</title>
   <meta name="description" content="Алексей — веб-дизайнер и фронтенд-разработчик. Избранные проекты и кейсы." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -13,8 +13,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Jeju+Myeongjo&family=EB+Garamond:ital@1&family=Pragati+Narrow:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css?v=avatar-3d" />
   <script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<link rel="stylesheet" href="assets/css/mobile.css?v=10" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0a0a0a" media="(max-width: 768px)" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
 </head>
-<body>
+<body id="home">
 
   <!-- Header pill — spec: 641×75, top 98, padding 5/10/5/40, r90, fill 828282@60%, blur 10 -->
   <header class="site-header">
@@ -30,10 +34,11 @@
   </header>
 
   <!-- Hero — grain background 1:1 from the design, copy bottom-left -->
-  <section class="hero">
+  <div class="mobile-masthead mobile-only"><a href="#home">ALEKSEY</a></div>
+<section class="hero">
     <div class="hero__panel">
       <img class="hero__bg" src="assets/img/hero-grain.jpg" alt="" aria-hidden="true" />
-      <div class="hero__copy">
+      <div class="mobile-intro mobile-only"><h1 data-html="true" data-ru="Привет,<br>я Алексей." data-en="Hi,<br>I’m Aleksey">Привет,<br>я Алексей.</h1><p data-ru="Обожаю зиму и создание сайтов" data-en="I love winter and making websites">Обожаю зиму и создание сайтов</p></div><div class="hero__copy">
         <h1 class="hero__title" data-ru="Веб-дизайнер" data-en="Web designer">Веб-дизайнер</h1>
         <p class="hero__sub" data-ru="Обожаю зиму и создание сайтов" data-en="I love winter and making websites"></p>
       </div>
@@ -41,7 +46,20 @@
   </section>
 
   <!-- Works -->
-  <main class="works" id="works">
+  <main class="works" id="works"><div class="mobile-section-head mobile-only"></div>
+    <div class="project-deck" aria-label="Проекты" data-aria-ru="Проекты" data-aria-en="Projects">
+       <!-- ROKU:start -->
+    <article class="work">
+      <div class="work__body">
+        <p class="work__tag" data-ru="Сайт и меню" data-en="Website and menu">Сайт и меню</p>
+        <h2 class="work__title">ROKU</h2>
+        <p class="work__desc"data-ru="Сайт и меню киберлаунжа. От выбора игрового зала до заказа еды с телефона." data-en="The website and menu of the cyber lounge. From choosing a gaming room to ordering food from your phone."></p>
+        <a class="btn" href="roku.html" data-ru="Смотреть проект" data-en="View project">Смотреть проект</a>
+      </div>
+      <a class="work__media" href="roku.html"><img src="assets/img/roku/cover.jpg" alt="ROKU"></a>
+    <a class="mobile-card-link mobile-only" href="roku.html" aria-label="ROKU"><span aria-hidden="true">↗</span></a></article>
+    <!-- ROKU:end -->
+
     <article class="work">
       <div class="work__body">
         <p class="work__tag" data-ru="Сайт, продукт, франшиза" data-en="Web, Product, Franchise">Сайт, продукт, франшиза</p>
@@ -52,19 +70,7 @@
       <a class="work__media" href="force-drop-zone.html">
         <img src="assets/img/force-thumb.jpg" alt="Force Drop Zone landing" />
       </a>
-    </article>
-
-    <!-- ROKU:start -->
-    <article class="work">
-      <div class="work__body">
-        <p class="work__tag" data-ru="Сайт и меню" data-en="Website and menu">Сайт и меню</p>
-        <h2 class="work__title">ROKU</h2>
-        <p class="work__desc"data-ru="Сайт и меню киберлаунжа. От выбора игрового зала до заказа еды с телефона." data-en="The website and menu of the cyber lounge. From choosing a gaming room to ordering food from your phone."></p>
-        <a class="btn" href="roku.html" data-ru="Смотреть проект" data-en="View project">Смотреть проект</a>
-      </div>
-      <a class="work__media" href="roku.html"><img src="assets/img/roku/cover.jpg" alt="ROKU"></a>
-    </article>
-    <!-- ROKU:end -->
+    <a class="mobile-card-link mobile-only" href="force-drop-zone.html" aria-label="Force Drop Zone"><span aria-hidden="true">↗</span></a></article>
 
     <article class="work">
       <div class="work__body">
@@ -76,7 +82,7 @@
       <a class="work__media" href="emarket.html">
         <img src="assets/img/emarket-thumb.jpg" alt="eMarket app concept" />
       </a>
-    </article>
+    <a class="mobile-card-link mobile-only" href="emarket.html" aria-label="eMarket"><span aria-hidden="true">↗</span></a></article>
 
     <!-- Dentalogica — no page yet: hover shows a “soon” badge -->
     <article class="work work--soon">
@@ -91,10 +97,23 @@
       </div>
       <span class="soon-badge" aria-hidden="true" data-ru="скоро" data-en="coming soon">скоро</span>
     </article>
+    </div>
   </main>
 
+<section class="mobile-about mobile-only" id="about">
+  <div class="mobile-about__portrait mobile-about__portrait--abstract">
+    <p class="thoughts-label">Thoughts</p>
+    <div class="thoughts-scene" role="img" aria-label="Парящие фрагменты каменного кольца" data-aria-ru="Парящие фрагменты каменного кольца" data-aria-en="Levitating fragments of a stone ring">
+      <span class="thoughts-piece thoughts-piece--top" aria-hidden="true"></span>
+      <span class="thoughts-piece thoughts-piece--bottom" aria-hidden="true"></span>
+      <span class="thoughts-piece thoughts-piece--right" aria-hidden="true"></span>
+      <span class="thoughts-piece thoughts-piece--sphere" aria-hidden="true"></span>
+    </div></div>
+    <h2 data-ru="Искусство красоты мира" data-en="The art of beauty world">Искусство красоты мира</h2>
+    <p data-ru="Тебе не нужно каждый день быть продуктивным, чтобы иметь право наслаждаться жизнью. Ты родился без списка задач. Замечай красивое, пробуй новое, делай то, от чего тебе хорошо. Даже самый обычный день может быть в кайф, если в нём есть что-то, что ты любишь" data-en="You don’t have to crush it every day to feel good about your life. You weren’t born with a to-do list. Slow down, take in the beauty around you, try something new, and do what feels good. Even a totally ordinary day can be pretty damn great when you’re doing something you love">Тебе не нужно каждый день быть продуктивным, чтобы иметь право наслаждаться жизнью. Ты родился без списка задач. Замечай красивое, пробуй новое, делай то, от чего тебе хорошо. Даже самый обычный день может быть в кайф, если в нём есть что-то, что ты любишь</p>
+  </section>
   <!-- Footer — spec: bg #282828 -->
-  <footer class="footer">
+  <footer class="footer" id="contacts">
     <div class="footer__grid">
       <div class="footer__left">
         <p class="footer__lead" data-ru="Давайте создадим что-то вместе" data-en="Let’s make something">Давайте создадим что-то вместе</p>
@@ -144,6 +163,8 @@
     </div>
   </div>
 
+<nav class="mobile-nav" aria-label="Основная навигация" data-aria-ru="Основная навигация" data-aria-en="Main navigation"><a href="index.html#home" data-section="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg><span data-ru="Главная" data-en="Home">Главная</span></a><a href="projects.html" data-section="works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-ru="Проекты" data-en="Projects">Проекты</span></a><a href="index.html#about" data-section="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span data-ru="Обо мне" data-en="About">Обо мне</span></a><a href="index.html#contacts" data-section="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span data-ru="Контакты" data-en="Contact">Контакты</span></a></nav>
+  <script src="assets/js/mobile.js?v=4"></script>
   <script src="assets/js/main.js?v=20261003-1"></script>
 </body>
 </html>

@@ -6,6 +6,9 @@
   var isHome = !!document.querySelector('.hero');
   var isAbout = !!document.querySelector('main.about');
   var items = Array.from(nav.querySelectorAll('a'));
+  items.forEach(function (item) {
+    if (item.dataset.section === 'about') item.setAttribute('href', 'about.html');
+  });
   function select(name) {
     items.forEach(function (item) {
       if (item.dataset.section === name) item.setAttribute('aria-current', 'location');
@@ -14,7 +17,7 @@
   }
   select(isAbout ? 'about' : isHome ? 'home' : 'works');
   if (isHome) {
-    items.forEach(function (item) { if (item.dataset.section !== 'works') item.setAttribute('href', '#' + item.dataset.section); });
+    items.forEach(function (item) { if (item.dataset.section === 'home' || item.dataset.section === 'contacts') item.setAttribute('href', '#' + item.dataset.section); });
     function updateSection() {
       if (!mobile.matches) return;
       var name = 'home';
@@ -34,7 +37,6 @@
   } else {
     var contacts = items.find(function (item) { return item.dataset.section === 'contacts'; });
     contacts.href = '#contacts';
-    if (isAbout) items.find(function (item) { return item.dataset.section === 'about'; }).href = '#about';
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         select(entries[0].isIntersecting ? 'contacts' : isAbout ? 'about' : 'works');
